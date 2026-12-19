@@ -49,5 +49,6 @@ ENV R_HOME "/usr/local/bin/R"
 
 # Install for R complier
 RUN sudo apt-get install -y libreadline-dev libxt-dev
+RUN sudo apt-get update && sudo apt-get install -y python3-pip
 
 ENTRYPOINT ["bash", "-l"]
