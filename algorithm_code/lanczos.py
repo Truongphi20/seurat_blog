@@ -77,7 +77,7 @@ class Lanczos:
 
             beta_k = np.linalg.norm(f_p)
             residual_norm = np.abs(beta_k * UB[self.k - 1, :self.v])
-            if np.all(residual_norm < self.tol * S[:self.v]):
+            if np.all(residual_norm < self.tol * max(S)):
                 break
 
             # Rotate basis vectors to top v singular vectors

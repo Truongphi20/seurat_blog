@@ -47,9 +47,10 @@ The working dimension $k$ is reflected by the number of desired singular vectors
 \hat{B} = U_{B} \Sigma V_{B}^{T}
 ```
 
-In each iterator, a lower-bidiagonal matrix $\hat{B}$, Equation [](#bidiagonal-matrix), are updated and performed the Singular Value Decomposition (SVD) shown as Equation [](#hat-b-decomp). $\hat{B}$ yields [Ritz approximations](https://en.wikipedia.org/wiki/Rayleigh%E2%80%93Ritz_method) to the singular values of $A$ via its SVD.
+In each iterator, a lower-bidiagonal matrix $\hat{B}$ are updated and performed the Singular Value Decomposition (SVD) shown as Equation [](#hat-b-decomp). $\hat{B}$ yields [Ritz approximations](https://en.wikipedia.org/wiki/Rayleigh%E2%80%93Ritz_method) to the singular values of $A$ via its SVD.
 
 ```{math}
+:label: relative-tolerant
 \begin{cases}
 \begin{aligned}
 
@@ -59,6 +60,8 @@ r &< \delta \sigma_{\text{max}}
 \end{aligned}
 \end{cases}
 ```
+
+Next, a stop rule, Equation [](#relative-tolerant), is checked requiring entire Ritz residuals to fall bellow the threshold $\delta$ (default: $10^{-6}$) scaled by the max singular value ($\sigma_{\text{max}}$).
 
 ```{math}
 q_v^{(n+1)} = q_v^{(n)} U_B
