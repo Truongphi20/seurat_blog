@@ -18,11 +18,9 @@ ElbowPlot(pbmc)
 
 :::
 
-## Workflow
+## Augmented Lanczos Bidiagonalization
 
-### Augmented Lanczos Bidiagonalization
-
-#### Initialization
+### Initialization
 
 The algorithm begins with the input feature matrix $A$ ($n$ cells $\times$ $m$ features) and an initial normalized vector $p_1 \in \mathbb{R}^m$ representing random feature residuals of an arbitrary cell. 
 
@@ -40,7 +38,7 @@ q_1 &= \frac{\hat{q}_{1}}{\lVert \hat{q}_{1} \rVert}
 
 At the start of the iteration, $A \cdot p_1$ computes the cell similarity scores between all cells in $A$ and the arbitrary cell (cell loadings). Its magnitude is stored as $\alpha_1$, and the scaled unit vector $q_1 \in \mathbb{R}^n$ as described in Equation [](#lanczos-begin).
 
-#### Iteration
+### Iteration
 
 The working dimension $k$ is reflected by the number of desired singular vectors $v$ (by default, $v=50$; $\Delta k = 7$ ;$k=v+ \Delta k$). The [](#lanczos-bidi) is performed by an initial iterator through all $k$ dimensions and later iterators from the $v$-th dimension to the end. The later loops $n$ is finished when the covergence condition is satisfied. The maximal number of iterations is 1000 by default. 
 
@@ -49,7 +47,7 @@ The working dimension $k$ is reflected by the number of desired singular vectors
 \hat{B} = U_{B} \Sigma V_{B}^{T}
 ```
 
-In each iterator, a biodiagonal matrix $\hat{B}$, Equation [](#bidiagonal-matrix), are updated and performed the Singular Value Decomposition (SVD) shown as Equation [](#hat-b-decomp).
+In each iterator, a lower-bidiagonal matrix $\hat{B}$, Equation [](#bidiagonal-matrix), are updated and performed the Singular Value Decomposition (SVD) shown as Equation [](#hat-b-decomp). $\hat{B}$ yields [Ritz approximations](https://en.wikipedia.org/wiki/Rayleigh%E2%80%93Ritz_method) to the singular values of $A$ via its SVD.
 
 ```{math}
 \begin{cases}
@@ -78,7 +76,7 @@ B = \begin{bmatrix}
 \end{bmatrix} \in \mathbb{R}^{k \times k}
 ```
 
-#### Termination
+### Termination
 
 ```{math}
 \begin{cases}
