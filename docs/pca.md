@@ -64,12 +64,18 @@ r &< \delta \sigma_{\text{max}}
 Next, a stop rule, Equation [](#relative-tolerant), is checked requiring entire Ritz residuals to fall bellow the threshold $\delta$ (default: $10^{-6}$) scaled by the max singular value ($\sigma_{\text{max}}$).
 
 ```{math}
-q_v^{(n+1)} = q_v^{(n)} U_B
+:label: re-rotation
+\begin{cases}
+\begin{aligned}
+
+Q_v^{(n+1)} &= Q^{(n)} U_{Bv} \\
+P_v^{(n+1)} &= P^{(n)} V_{Bv}
+
+\end{aligned}
+\end{cases}
 ```
 
-```{math}
-\hat{V}_A = \left[ \begin{array}{c|c} P V_B & \hat{p}_{k} \end{array} \right]
-```
+The first $v$ basis vectors of each subspace are rotated for the next iterator to align with the leading $v$ Ritz singular vector directions, as Equation [](#re-rotation). 
 
 ```{math}
 B = \begin{bmatrix}
